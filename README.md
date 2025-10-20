@@ -81,3 +81,30 @@ We're excited to have you join us early in the Copilot CLI journey.
 This is an early-stage preview, and we're building quickly. Expect frequent updates--please keep your client up to date for the latest features and fixes!
 
 Your insights are invaluable! Open issue in this repo, join Discussions, and run `/feedback` from the CLI to submit a confidential feedback survey!
+
+## 📎 Adjuntar imágenes desde el proyecto (prototipo)
+
+Para facilitar la inclusión de capturas y diagramas en prompts a Copilot, añadimos un script pequeño que convierte imágenes locales en data-URIs (base64) o genera enlaces locales listos para pegar en el chat.
+
+- Ruta: `scripts/attach_image.py`
+- Propósito: aceptar rutas de imágenes (puedes arrastrar y soltar rutas en la terminal), validar tipos, y emitir JSON o Markdown.
+
+Ejemplos:
+
+```bash
+# Convertir a JSON con data-URI (embed)
+python scripts/attach_image.py assets/screenshot.png --format json --inline
+
+# Generar Markdown con enlaces locales absolutos
+python scripts/attach_image.py assets/*.png --format md --local
+```
+
+Consejos:
+- En la mayoría de terminales, puedes arrastrar una imagen desde el explorador de archivos dentro de la terminal y la ruta se pegará automáticamente.
+- Si el shell expande globs (por ejemplo `assets/*.png`), pásalos tal cual; si no, encierra en comillas `"assets/*.png"`.
+- Las data-URIs son convenientes para pegar directamente en chats que soporten imágenes embebidas; los enlaces locales son útiles si prefieres mantener archivos como referencias.
+
+Limitaciones y siguientes pasos:
+- Prototipo: no sube imágenes a la nube ni comparte datos fuera de tu máquina.
+- Mejora propuesta: integración directa en la UI (drag & drop) y soporte para subir automáticamente a un hosting seguro opcional.
+
